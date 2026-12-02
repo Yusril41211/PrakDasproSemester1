@@ -15,6 +15,9 @@ public class kafe19 {
 
 
     }
+    public static int jumlahMenu() {
+        return 6;
+    }
     public static void main(String[] args) {
         menu();
     }
