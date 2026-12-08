@@ -28,17 +28,23 @@ public static int hitungTotalHargaNoAbsen(int pilihanMenu, int banyakItem) {
         return hargaTotal;
     }
 
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        menu("Andi", true);
+public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    menu("Andi", true);
 
-        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+    int totalBayar = 0;
+    while (true) {
+        System.out.print("\nNomor menu (0 untuk selesai): ");
         int pilihanMenu = sc.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+        if (pilihanMenu == 0) break;
+        if (pilihanMenu < 1 || pilihanMenu > 6) {
+            System.out.println("Menu tidak tersedia");
+            continue;
+        }
+        System.out.print("Jumlah item: ");
         int banyakItem = sc.nextInt();
-
-        int totalBayar = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
-
-        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+        totalBayar += hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
     }
+    System.out.println("Total keseluruhan: Rp" + totalBayar);
+}
 }
