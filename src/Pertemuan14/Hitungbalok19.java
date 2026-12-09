@@ -13,24 +13,17 @@ public class Hitungbalok19 {
         int volume = hitungLuas(a, b) * tinggi;
         return volume;
     }
-    public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
-        int p, l, t, L, vol;
 
-        System.out.println("Masukkan panjang");
-        p = input.nextInt();
-
-        System.out.println("Masukkan lebar");
-        l = input.nextInt();
-
-        System.out.println("Masukkan tinggi");
-        t = input.nextInt();
-
-        L = hitungLuas(p, l);
-        System.out.println("Luas persegi panjang adalah " + L);
-        vol =hitungVolume(t, p, l);
-        System.out.println("Volume balok adalah " + vol);
-
-        input.close();
+    static int hitungLuasPermukaanBalok(int p, int l, int t) {
+        return 2 * (hitungLuas(p, l) + hitungLuas(p, t) + hitungLuas(l, t));
     }
+    public static void main(String[] args) {
+        System.out.println("Dengan fungsi");
+        System.out.println("Balok 4x3x5: LP = " + hitungLuasPermukaanBalok(4, 3, 5)
+                + ", Volume = " + hitungVolume(5, 4, 3));
+        System.out.println("Balok 2x2x2: LP = " + hitungLuasPermukaanBalok(2, 2, 2)
+                + ", Volume = " + hitungVolume(2, 2, 2));
+        System.out.println("Balok 6x4x3: LP = " + hitungLuasPermukaanBalok(6, 4, 3)
+                + ", Volume = " + hitungVolume(3, 6, 4));
+}
 }
